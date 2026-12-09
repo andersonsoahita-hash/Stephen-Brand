@@ -343,7 +343,7 @@ footer .fchip div{display:flex;flex-direction:column;gap:2px}
 .logos img.ap{background:none;padding:0;border-radius:14px;height:64px;width:64px}
 .tlogos img.ap{background:none;padding:0;border-radius:8px}
 .brand.ap img{background:none;padding:0;border-radius:14px;height:64px;width:64px}
-a.brand{text-decoration:none}
+a.brand{text-decoration:none;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}a.brand:hover{transform:translateY(-3px);border-color:var(--gold)}
 .appicon{position:absolute;left:50%;top:44%;width:34%;max-width:130px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:22%;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);z-index:1}
 .vis.appv{position:relative}.vis.appv .appicon{width:38%;max-width:210px;top:46%}
 </style>
@@ -568,6 +568,7 @@ function ico(n){return ICO[n]?'<span class="si si-'+n.toLowerCase()+'">'+ICO[n]+
 function icoUrl(u){const m=/instagram|tiktok|facebook|linkedin/i.exec(u||'');return m?ico({instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',linkedin:'LinkedIn'}[m[0].toLowerCase()]):''}
 const APPSET=['agora','kotrana','atody','smc','metis','visionhub','akanjo','villa'];
 const APPS=[['agora','Agora'],['visionhub','VisionHub'],['kotrana','Kotrana'],['atody','Atody'],['villa','Villa Anjara-Soa'],['smc','SMC'],['metis','Métis'],['akanjo','Akanjo'],['speakup','SpeakUp Gestion']];
+const LINKS={agora:'agora',visionhub:'vh',kotrana:'kotrana',speakup:'speakup',tekwin:'tk1',accelis:'tk1',iscamerica:'isc1',boa:'boa',sos:'sos',inseec:'inseec',ebs:'ebs1',ferrieres:'ebs2',iscam:'iscam'};
 const BRANDS=[['agora','Agora'],['visionhub','VisionHub'],['kotrana','Kotrana'],['atody','Atody'],['villa','Villa Anjara-Soa'],['smc','SMC'],['metis','Métis'],['akanjo','Akanjo'],['speakup','Speak Up English Institute'],['tekwin','Tekwin'],['accelis','Accelis'],['iscamerica','Isc’America'],['boa','BOA Madagascar'],['sos','Groupe SOS'],['inseec','INSEEC'],['ebs','EBS Paris'],['iscam','ISCAM']];
 function tlogos(it){return (it.logos&&it.logos.length)?'<span class="tlogos">'+it.logos.map(l=>'<img loading="lazy" decoding="async" src="img/logo_'+l+'.png" alt="" class="'+(l==='tekwin'?'dk':APPSET.includes(l)?'ap':'')+'">').join('')+'</span>':''}
 
@@ -625,7 +626,7 @@ function HOMEBANDS(){
   const stats=`<section class="sband rv"><div class="kick">En chiffres</div><h2>Ce que mon travail a donné en 28 jours</h2><div class="sgrid">${STATS.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><p class="snote">${STATS_NOTE} <a href="#/c/creations/speakup">Voir le détail →</a></p></section>`;
   const soc=SOCIAL.links.filter(l=>l.url).map(l=>`<a class="soc" href="${l.url}" target="_blank" rel="noopener">${ico(l.name)}<small>${l.name}</small><b>${l.handle}</b><span>${l.txt}</span><i>Ouvrir →</i></a>`).join('');
   const socials=`<section class="sband rv"><div class="kick">Les comptes</div><h2>Ce que je publie</h2><div class="socs">${soc}</div></section>`;
-  const brands=`<section class="sband rv"><div class="kick">Parcours</div><h2>Mes applications, mes entreprises et mes écoles</h2><div class="marq" aria-label="Sociétés et écoles"><div class="mtrack">${[0,1].map(k=>BRANDS.map(b=>`<div class="brand${b[0]==='tekwin'?' dk':APPSET.includes(b[0])?' ap':''}"${k?' aria-hidden="true"':''}><img loading="lazy" decoding="async" src="img/logo_${b[0]}.png" alt="${k?'':b[1]}"><span>${b[1]}</span></div>`).join('')).join('')}</div></div></section>`;
+  const brands=`<section class="sband rv"><div class="kick">Parcours</div><h2>Mes applications, mes entreprises et mes écoles</h2><div class="marq" aria-label="Sociétés et écoles"><div class="mtrack">${[0,1].map(k=>BRANDS.map(b=>{const t=LINKS[b[0]],it=t&&ITEMS[t],tg=it?'a':'div';return `<${tg} class="brand${b[0]==='tekwin'?' dk':APPSET.includes(b[0])?' ap':''}"${it?` href="#/c/${it._cat}/${t}"`:''}${k?' aria-hidden="true" tabindex="-1"':''}><img loading="lazy" decoding="async" src="img/logo_${b[0]}.png" alt="${k?'':b[1]}"><span>${b[1]}</span></${tg}>`}).join('')).join('')}</div></div></section>`;
     const m=HOMEMORE();return stats+socials+m[0]+m[1]+brands+m[2];
 }
 function home(){
